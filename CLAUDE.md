@@ -11,7 +11,7 @@ hugo build --gc --minify                  # production build into public/ (gitig
 hugo new content posts/YYYY-MM-DD-<slug>.md
 ```
 
-Hugo must be the **extended** edition: the theme compiles SCSS with `toCSS` (libsass). The non-extended binary fails with `you need the extended version to build SCSS/SASS`.
+The theme compiles SCSS with `toCSS`, which uses **Dart Sass**: a `sass` binary must be on `PATH` (`brew install sass/sass/sass`). Without it the build fails with `Dart Sass not found`. CI installs it in `.github/workflows/hugo.yaml`.
 
 There are no tests. A clean `hugo build` with no errors or warnings is the verification step.
 
