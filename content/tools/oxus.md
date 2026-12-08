@@ -48,6 +48,7 @@ It was built test-first, increment by increment, with Claude as my pair. Every b
 
 - 📖 Tools, arguments, privacy notes and troubleshooting are on [GitHub](https://github.com/csanfilippo/oxus)
 - Released under the MIT License
+- Listed on [Glama](https://glama.ai/mcp/servers/csanfilippo/oxus)
 - Backstory: [the release post](/posts/oxus-released/)
 - Photo search: [oxus 0.5.0 and 0.6.0](/posts/oxus-050-060-released/)
 - A Spotlight pitfall: [MDQuerySetMaxCount can lose most of your results](/posts/capped-mdquery/)
