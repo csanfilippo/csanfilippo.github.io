@@ -1,5 +1,6 @@
 +++
 date = '2026-11-06T01:30:00+01:00'
+images = ['/images/oxus-social-preview.png']
 draft = false
 title = 'MDQuerySetMaxCount can lose most of your Spotlight results'
 description = "A capped MDQuery on kMDItemDisplayName can silently return a fraction of its matches, even when the cap is above the total: how to reproduce it, and the fix in oxus"
