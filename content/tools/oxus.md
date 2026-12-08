@@ -3,7 +3,7 @@ date = '2026-11-03T16:40:00+01:00'
 images = ['/images/oxus-social-preview.png']
 draft = false
 title = 'oxus'
-summary = "An MCP server that exposes macOS Spotlight search to MCP clients over stdio"
+summary = "A macOS MCP server that lets Claude and other AI agents search your files with Spotlight, and your photos by camera and lens"
 repository = 'https://github.com/csanfilippo/oxus'
 programmingLanguage = 'Swift'
 +++
@@ -48,3 +48,5 @@ It was built test-first, increment by increment, with Claude as my pair. Every b
 - 📖 Tools, arguments, privacy notes and troubleshooting are on [GitHub](https://github.com/csanfilippo/oxus)
 - Released under the MIT License
 - Backstory: [the release post](/posts/oxus-released/)
+- Photo search: [oxus 0.5.0 and 0.6.0](/posts/oxus-050-060-released/)
+- A Spotlight pitfall: [MDQuerySetMaxCount can lose most of your results](/posts/capped-mdquery/)
