@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-    <!-- Sfondo -->
     <rect width="64" height="64" fill="#DC143C" rx="12"/>
-
-    <!-- Iniziali C e S -->
-    <text x="16" y="48" font-family="Arial, sans-serif" font-size="32" fill="#ffffff" font-weight="bold">CS</text>
+    <g fill="#fff">
+        <path d="M32 4 39 25 60 32 39 39 32 60 25 39 4 32 25 25Z"/>
+        <path d="M32 4 39 25 60 32 39 39 32 60 25 39 4 32 25 25Z" transform="translate(32 32) rotate(45) scale(.68) translate(-32 -32)"/>
+    </g>
 </svg>
