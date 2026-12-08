@@ -22,11 +22,11 @@ style="text-align: left"
 
 oxus started as an experiment: building software test-first, with an AI as my pair. The experiment needed a problem small enough to finish, and a Spotlight MCP server was it.
 
-Every Mac already keeps an index of its files, yet an agent looking for a document usually ignores it and crawls the disk with `find`. oxus puts that index behind two MCP tools, so a client can ask Spotlight directly.
+Every Mac already keeps an index of its files, yet an agent looking for a document usually ignores it and crawls the disk with `find`. oxus puts that index behind three MCP tools, so a client can ask Spotlight directly.
 
 ## The approach
 
-- **Two tools**: `spotlight_query` runs a raw [Spotlight query](https://developer.apple.com/library/archive/documentation/Carbon/Conceptual/SpotlightQuery/Concepts/QueryFormat.html); `search` finds files by name, kind and folder, with no query syntax to learn
+- **Three tools**: `spotlight_query` runs a raw [Spotlight query](https://developer.apple.com/library/archive/documentation/Carbon/Conceptual/SpotlightQuery/Concepts/QueryFormat.html); `search` finds files by name, kind and folder, with no query syntax to learn; `search_photos` finds photos by camera and lens
 - **Native**: written in Swift on the official [MCP Swift SDK](https://github.com/modelcontextprotocol/swift-sdk), calling Spotlight through CoreServices' `MDQuery`
 - **Honest about privacy protection**: when macOS denies access to Downloads, Documents or Desktop, Spotlight silently leaves their files out; oxus reports each denied folder and the System Settings switch that grants access
 - **Errors a client can act on**: a folder that does not exist, is a file, is a package or cannot be read returns an error naming the path and the fix, never an empty list
@@ -39,7 +39,7 @@ claude mcp add oxus -- /opt/homebrew/bin/oxus
 
 ## Philosophy
 
-oxus returns paths, never file contents, and makes no network requests. It does one thing: it lets a client ask Spotlight where a file is. Anything beyond that, such as reading or moving files, is left to the tools the client already has.
+oxus returns paths and, for photos, camera and lens, never file contents, and makes no network requests. It does one thing: it lets a client ask Spotlight where a file is. Anything beyond that, such as reading or moving files, is left to the tools the client already has.
 
 It was built test-first, increment by increment, with Claude as my pair. Every behaviour is covered by tests at three levels: the protocol, against fake adapters; the adapters, against real Spotlight; and the whole server, end to end.
 
