@@ -3,6 +3,7 @@ date = '2026-11-03T16:40:00+01:00'
 images = ['/images/oxus-social-preview.png']
 draft = false
 title = 'oxus'
+seoTitle = 'oxus: a Spotlight MCP server for macOS'
 summary = "A macOS MCP server that lets Claude and other AI agents search your files with Spotlight, and your photos by camera and lens"
 repository = 'https://github.com/csanfilippo/oxus'
 programmingLanguage = 'Swift'
