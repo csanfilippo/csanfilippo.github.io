@@ -4,6 +4,7 @@ draft = false
 title = 'ISSSeeker'
 summary = "ISSSeeker is a free iPhone and iPad app that tracks the International Space Station in real time, with its ground track on a map and Earth live in 4K."
 applicationCategory = 'EducationalApplication'
+appStoreURL = 'https://apps.apple.com/it/app/issseeker/id1438288330'
 images = ['/images/issseeker-social-preview.png']
 +++
 
@@ -38,7 +39,7 @@ iPhone and iPad, requiring iOS 18.5 or later. Available in English, Italian, Spa
 
 Read what's new in [ISSSeeker 2.0.0](/posts/issseeker-200-released).
 
-{{< appStoreBadge "issseeker/id1438288330" >}}
+{{< appStoreBadge "issseeker" >}}
 
 [Privacy policy](/privacy/issseeker)
 

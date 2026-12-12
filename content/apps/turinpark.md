@@ -4,6 +4,7 @@ draft = false
 title = 'TurinPark'
 summary = "TurinPark is an iOS app that helps drivers find available parking spaces in Turin. It shows free spots in real time, saving time and reducing stress."
 applicationCategory = 'UtilitiesApplication'
+appStoreURL = 'https://apps.apple.com/it/app/turinpark/id500484546'
 +++
 
 ![TurinParkIcon](/images/turinpark_icon.png)
@@ -26,7 +27,7 @@ Built with [Kotlin Multiplatform](https://www.jetbrains.com/kotlin-multiplatform
 
 iPhone and iPad. Available in Italian and English.
 
-{{< appStoreBadge "turinpark/id500484546" >}}
+{{< appStoreBadge "turinpark" >}}
 
 [Privacy policy](/privacy/turinpark)
 

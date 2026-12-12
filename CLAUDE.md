@@ -46,7 +46,7 @@ Calogero writes every post and page. The content is his.
   - Libs and tools follow the outline: logo, intro, *Why …?*, *The approach*, *Philosophy*, *Learn more*. altai and sfera are exceptions.
   - Apps follow the outline: icon, intro, *Screenshots*, one `###` section per feature, *Compatibility*, App Store badge, privacy and terms links. Discontinued apps (WorldSpinner) have no screenshots or badge.
 - Product front matter feeds `/llms.txt`: `repository` (libs and tools), `mavenCoordinates` and `apiDocs` (aral), `discontinued = true` (apps removed from the App Store).
-- Product front matter also feeds JSON-LD: `applicationCategory` (apps, a [Google-supported value](https://developers.google.com/search/docs/appearance/structured-data/software-app) matching the App Store genre) and `programmingLanguage` (libs and tools). Apps are assumed free; a paid app needs the `offers` block in `layouts/_partials/head/extensions.html` changed.
+- Product front matter also feeds JSON-LD: `appStoreURL` (apps on the App Store, Italian storefront; also the badge link), `applicationCategory` (apps, a [Google-supported value](https://developers.google.com/search/docs/appearance/structured-data/software-app) matching the App Store genre) and `programmingLanguage` (libs and tools). Apps are assumed free; a paid app needs the `offers` block in `layouts/_partials/head/extensions.html` changed.
 - `seoTitle` replaces `title` in the `<title>` element only (`layouts/single.html`); posts ignore it.
 - Library names are lowercase in prose: aral, altai, swift-sgp4.
 - `content/libs/swift-spg4.md` is misspelled but its URL is published and linked externally. Do not rename it without adding an alias.
@@ -54,7 +54,7 @@ Calogero writes every post and page. The content is his.
 
 ## Shortcodes
 
-- `{{< appStoreBadge "<app-name>/id<number>" >}}` — App Store badge linking to the Italian storefront.
+- `{{< appStoreBadge "<app>" >}}` — App Store badge for `/apps/<app>`, linking to the `appStoreURL` in that page's front matter. Usable in posts too.
 - `{{< figure-dynamic light-src=… dark-src=… alt=… width=… >}}` — image that swaps with `prefers-color-scheme`. Used for library logos and app icons that have a dark variant.
 
 Images live in `static/images/` and are referenced with absolute paths (`/images/…`). Hugo does not process files in `static/`, so resize images before committing them to twice their display size: 400 px for the avatar, 700 px wide for logos (`sips --resampleWidth 700 <file>`), 500 px for app icons shown at 250 px. App icons made in Icon Composer are exported with `ictool` (inside `Icon Composer.app` in Xcode), `--rendition Default` and `Dark`.

@@ -5,6 +5,7 @@
   to a single entity.
 */}}
 {{ $personID := print .Site.BaseURL "#person" }}
+{{ $websiteID := print .Site.BaseURL "#website" }}
 {{ $author := dict "@type" "Person" "@id" $personID "name" .Site.Params.author "url" .Site.BaseURL }}
 {{ if .IsHome }}
   {{ $sameAs := slice }}
@@ -22,7 +23,7 @@
   }}
   {{ $website := dict
     "@type" "WebSite"
-    "@id" (print .Site.BaseURL "#website")
+    "@id" $websiteID
     "name" .Site.Title
     "url" .Site.BaseURL
     "inLanguage" .Site.Language.Locale
@@ -42,6 +43,8 @@
     "mainEntityOfPage" .Permalink
     "keywords" .Params.tags
     "author" $author
+    "isPartOf" (dict "@id" $websiteID)
+    "inLanguage" .Site.Language.Locale
   }}
   {{ with .Params.images }}
     {{ $post = merge $post (dict "image" (apply . "absURL" ".")) }}
@@ -61,6 +64,9 @@
   {{/* Every app is free; discontinued apps can no longer be obtained, so they carry no offer. */}}
   {{ if not .Params.discontinued }}
     {{ $app = merge $app (dict "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "EUR")) }}
+  {{ end }}
+  {{ with .Params.appStoreURL }}
+    {{ $app = merge $app (dict "installUrl" . "sameAs" .) }}
   {{ end }}
   <script type="application/ld+json">{{ jsonify (dict "indent" "  ") $app | safeJS }}</script>
 {{ else if and .IsPage (in (slice "libs" "tools") .Type) }}

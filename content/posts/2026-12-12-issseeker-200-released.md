@@ -32,4 +32,4 @@ The TLE comes from CelesTrak, mirrored every two hours to a public repository, [
 ### iPad and ten languages
 ISSSeeker now runs on iPad, in every orientation. It is available in English, Italian, Spanish, French, German, Portuguese, Danish, Swedish, Finnish and Norwegian.
 
-{{< appStoreBadge "issseeker/id1438288330" >}}
+{{< appStoreBadge "issseeker" >}}

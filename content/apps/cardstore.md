@@ -4,6 +4,7 @@ draft = false
 title = 'CardStore'
 summary = "CardStore is a free iOS app that keeps all your loyalty, membership, and store cards in one place — on your phone, always with you."
 applicationCategory = 'UtilitiesApplication'
+appStoreURL = 'https://apps.apple.com/it/app/cardstore/id957226651'
 +++
 
 ![CardStoreIcon](/images/cardstore_icon.png)
@@ -32,6 +33,6 @@ Built from the ground up in SwiftUI with the latest Swift, CardStore keeps every
 
 iPhone, iOS 18.5 or later. Available in Italian and English.
 
-{{< appStoreBadge "cardstore/id957226651" >}}
+{{< appStoreBadge "cardstore" >}}
 
 [Privacy policy](/privacy/cardstore) · [Terms and conditions](/terms/cardstore-terms)
