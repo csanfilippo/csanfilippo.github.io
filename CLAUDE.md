@@ -13,7 +13,7 @@ hugo new content posts/YYYY-MM-DD-<slug>.md
 
 The theme compiles SCSS with `toCSS`, which uses **Dart Sass**: a `sass` binary must be on `PATH` (`brew install sass/sass/sass`). Without it the build fails with `Dart Sass not found`. CI installs it in `.github/workflows/hugo.yaml`.
 
-There are no tests. A clean `hugo build` with no errors or warnings is the verification step.
+There are no tests. A clean `hugo build` is the verification step: no errors, and no warnings beyond the theme's Dart Sass deprecations, which come from the submodule and cannot be fixed here.
 
 ## Layout
 
@@ -40,9 +40,11 @@ Calogero writes every post and page. The content is his.
 ## Content conventions
 
 - Front matter is TOML (`+++`). `title` and `date` are single-quoted strings; `date` carries a timezone offset (`'2026-07-26T10:00:00+02:00'`).
-- Posts: filename `YYYY-MM-DD-<slug>.md`, with `draft`, `title`, `description`, `slug` (filename without the date), `authors = ["Calogero Sanfilippo"]`, and `tags`.
+- Posts: filename `YYYY-MM-DD-<slug>.md`, with `draft`, `title`, `description`, `slug` (filename without the date), `authors = ["Calogero Sanfilippo"]`, and `tags`. Optional: `images` (social preview, see below) and `toc = true` for long posts.
 - Tags are lowercase and hyphenated (`kotlin-multiplatform`). Release posts include `release` plus the product name tag.
-- Product pages use `summary` (not `description`) and follow the same outline: logo, intro, *Why …?*, *The approach*, *Philosophy*, *Learn more*.
+- Product pages use `summary` (not `description`).
+  - Libs and tools follow the outline: logo, intro, *Why …?*, *The approach*, *Philosophy*, *Learn more*. altai and sfera are exceptions.
+  - Apps follow the outline: icon, intro, *Screenshots*, one `###` section per feature, *Compatibility*, App Store badge, privacy and terms links. Discontinued apps (WorldSpinner) have no screenshots or badge.
 - Product front matter feeds `/llms.txt`: `repository` (libs and tools), `mavenCoordinates` and `apiDocs` (aral), `discontinued = true` (apps removed from the App Store).
 - Product front matter also feeds JSON-LD: `applicationCategory` (apps, a [Google-supported value](https://developers.google.com/search/docs/appearance/structured-data/software-app) matching the App Store genre) and `programmingLanguage` (libs and tools). Apps are assumed free; a paid app needs the `offers` block in `layouts/_partials/head/extensions.html` changed.
 - `seoTitle` replaces `title` in the `<title>` element only (`layouts/single.html`); posts ignore it.
@@ -53,9 +55,11 @@ Calogero writes every post and page. The content is his.
 ## Shortcodes
 
 - `{{< appStoreBadge "<app-name>/id<number>" >}}` — App Store badge linking to the Italian storefront.
-- `{{< figure-dynamic light-src=… dark-src=… alt=… width=… >}}` — image that swaps with `prefers-color-scheme`. Used for library logos.
+- `{{< figure-dynamic light-src=… dark-src=… alt=… width=… >}}` — image that swaps with `prefers-color-scheme`. Used for library logos and app icons that have a dark variant.
 
-Images live in `static/images/` and are referenced with absolute paths (`/images/…`). Hugo does not process files in `static/`, so resize images before committing them to twice their display size: 400 px for the avatar, 700 px wide for logos (`sips --resampleWidth 700 <file>`).
+Images live in `static/images/` and are referenced with absolute paths (`/images/…`). Hugo does not process files in `static/`, so resize images before committing them to twice their display size: 400 px for the avatar, 700 px wide for logos (`sips --resampleWidth 700 <file>`), 500 px for app icons shown at 250 px. App icons made in Icon Composer are exported with `ictool` (inside `Icon Composer.app` in Xcode), `--rendition Default` and `Dark`.
+
+Social previews are 1280×640 PNGs, set with `images = ['/images/<name>.png']` in front matter. They become the Open Graph and Twitter card image and, on posts, the JSON-LD `image`.
 
 App screenshots are 500 px wide, shown at 250 px. Put them in `<div class="screenshots">` as `<img … width="250" height="…">`: the row keeps them side by side and shrinks them on phones.
 

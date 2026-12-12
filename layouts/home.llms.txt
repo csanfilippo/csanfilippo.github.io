@@ -9,7 +9,7 @@
 
 ## Libraries
 {{ range $lib := (site.GetPage "/libs").RegularPages.ByTitle }}
-- [{{ $lib.Title }}]({{ $lib.Permalink }}): {{ $lib.Params.summary }}
+- [{{ $lib.Title }}]({{ $lib.Permalink }}): {{ $lib.RawSummary }}
 {{- with $lib.Params.repository }}
 - [{{ $lib.Title }} source]({{ . }}): Repository with installation instructions and examples.
 {{- with $lib.Params.mavenCoordinates }} Maven coordinates: `{{ . }}`.{{ end }}
@@ -21,12 +21,12 @@
 
 ## Mobile apps
 {{ range $app := (site.GetPage "/apps").RegularPages.ByTitle }}
-- [{{ $app.Title }}]({{ $app.Permalink }}): {{ $app.Params.summary }}{{ if $app.Params.discontinued }} No longer available on the App Store.{{ end }}
+- [{{ $app.Title }}]({{ $app.Permalink }}): {{ $app.RawSummary }}{{ if $app.Params.discontinued }} No longer available on the App Store.{{ end }}
 {{- end }}
 
 ## Tools
 {{ range $tool := (site.GetPage "/tools").RegularPages.ByTitle }}
-- [{{ $tool.Title }}]({{ $tool.Permalink }}): {{ $tool.Params.summary }}
+- [{{ $tool.Title }}]({{ $tool.Permalink }}): {{ $tool.RawSummary }}
 {{- with $tool.Params.repository }}
 - [{{ $tool.Title }} source]({{ . }}): Repository with installation instructions.
 {{- end }}
