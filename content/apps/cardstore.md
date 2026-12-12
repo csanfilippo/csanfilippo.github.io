@@ -12,7 +12,9 @@ applicationCategory = 'UtilitiesApplication'
 
 ## Screenshots
 
-![CardStoreScreen](/images/cardstore_screen.png)
+<div class="screenshots">
+<img src="/images/cardstore_screen.png" alt="The list of saved cards" width="250" height="543">
+</div>
 
 ### Add a card
 
