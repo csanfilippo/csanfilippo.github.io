@@ -22,6 +22,9 @@
 ## Mobile apps
 {{ range $app := (site.GetPage "/apps").RegularPages.ByTitle }}
 - [{{ $app.Title }}]({{ $app.Permalink }}): {{ $app.RawSummary }}{{ if $app.Params.discontinued }} No longer available on the App Store.{{ end }}
+{{- with $app.Params.appStoreURL }}
+- [{{ $app.Title }} on the App Store]({{ . }}): Download page.
+{{- end }}
 {{- end }}
 
 ## Tools
