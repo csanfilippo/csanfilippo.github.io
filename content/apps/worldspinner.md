@@ -1,7 +1,7 @@
 +++
 date = '2025-09-25T17:38:59+02:00'
 draft = false
-title = 'Worldspinner'
+title = 'WorldSpinner'
 summary = "WorldSpinner is a free iPhone app that suggests random travel destinations with a phone shake."
 discontinued = true
 applicationCategory = 'TravelApplication'

@@ -15,7 +15,8 @@
     "name" .Site.Params.author
     "url" .Site.BaseURL
     "image" (.Site.Params.avatarURL | absURL)
-    "jobTitle" .Site.Params.info
+    "jobTitle" .Site.Params.jobTitle
+    "worksFor" (dict "@type" "Organization" "name" .Site.Params.employer)
     "knowsAbout" .Site.Params.knowsAbout
     "sameAs" $sameAs
   }}

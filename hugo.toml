@@ -33,6 +33,8 @@ path = "{/privacy,/privacy/**,/terms,/terms/**}"
 [params]
 author = "Calogero Sanfilippo"
 info = "Software Architect at Gucci"
+jobTitle = "Software Architect"
+employer = "Gucci"
 description = "Software Architect at Gucci. Open source Swift and Kotlin Multiplatform libraries (aral, swift-sgp4, altai, sfera), the oxus MCP server for macOS, and iOS apps."
 colorScheme = "auto"
 since = "2020"
