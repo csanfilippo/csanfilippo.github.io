@@ -2,29 +2,39 @@
 date = '2022-05-05T23:52:10+02:00'
 draft = false
 title = 'ISSSeeker'
-summary = "ISSSeeker is a free iOS app that tracks the International Space Station’s real-time position, offering live maps and views of Earth."
+summary = "ISSSeeker is a free iPhone and iPad app that tracks the International Space Station in real time, with its ground track on a map and Earth live in 4K."
 applicationCategory = 'EducationalApplication'
+images = ['/images/issseeker-social-preview.png']
 +++
 
-![ISSSeekerIcon](/images/issseeker_icon.png)
+{{< figure-dynamic
+dark-src="/images/issseeker_icon_dark.png"
+light-src="/images/issseeker_icon.png"
+alt="ISSSeeker icon"
+width="250"
+style="text-align: left"
+>}}
 
 **ISSSeeker** is a free iOS app that allows users to track the real-time position of the International Space Station (ISS).
 
 ## Screenshots
 
-![ISSSeekerScreen](/images/issseeker_screen.png)
+<img src="/images/issseeker_screen.png" alt="The ISS ground track on the map" width="250" height="544">
+<img src="/images/issseeker_telemetry.png" alt="Latitude, longitude, altitude and speed of the ISS over the map" width="250" height="544">
 
 ### Track the ISS
 
-A live map shows the ISS's current location, altitude, and speed.
+A live map draws the ground track of the ISS, the stretch it has just flown over and the one it is heading to. The info button shows its latitude, longitude, altitude, and speed.
 
 ### See Earth live
 
-The "Live" section offers breathtaking views of Earth as seen from space.
+The "Live" section streams Earth from the ISS in 4K, with video by [Sen](https://www.sen.com). Below the stream, a countdown tells you when the next orbital sunrise or sunset comes, so you know when the view goes dark and when it comes back.
 
 ### Compatibility
 
-iPhone, iPod touch, and Apple Vision, requiring iOS 14.0 or later. Available in Italian, English, and Spanish.
+iPhone and iPad, requiring iOS 18.5 or later. Available in English, Italian, Spanish, French, German, Portuguese, Danish, Swedish, Finnish, and Norwegian.
+
+Read what's new in [ISSSeeker 2.0.0](/posts/issseeker-200-released).
 
 {{< appStoreBadge "issseeker/id1438288330" >}}
 

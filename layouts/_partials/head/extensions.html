@@ -42,6 +42,9 @@
     "keywords" .Params.tags
     "author" $author
   }}
+  {{ with .Params.images }}
+    {{ $post = merge $post (dict "image" (apply . "absURL" ".")) }}
+  {{ end }}
   <script type="application/ld+json">{{ jsonify (dict "indent" "  ") $post | safeJS }}</script>
 {{ else if and .IsPage (eq .Type "apps") }}
   {{ $app := dict
