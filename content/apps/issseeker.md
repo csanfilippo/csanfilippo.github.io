@@ -19,8 +19,10 @@ style="text-align: left"
 
 ## Screenshots
 
+<div class="screenshots">
 <img src="/images/issseeker_screen.png" alt="The ISS ground track on the map" width="250" height="544">
 <img src="/images/issseeker_telemetry.png" alt="Latitude, longitude, altitude and speed of the ISS over the map" width="250" height="544">
+</div>
 
 ### Track the ISS
 

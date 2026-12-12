@@ -39,6 +39,7 @@ since = "2020"
 avatarURL = "images/me.jpeg"
 knowsAbout = ["Software Architecture", "iOS", "Swift", "Kotlin", "Kotlin Multiplatform", "TypeScript"]
 faviconSVG = "images/favicon.svg"
+customCSS = ["css/custom.css"]
 [caches]
 [caches.images]
 dir = ':cacheDir/images'

@@ -13,8 +13,10 @@ tags = ["swift", "swiftui", "apps", "release", "issseeker", "swift-sgp4", "satel
 
 The last update, 1.6.0, dates back to July 2022. This version is a full rebuild: SwiftUI throughout, Swift 6 concurrency, and a new design that adopts Liquid Glass on iOS 26 and later. It also comes with a new icon.
 
+<div class="screenshots">
 <img src="/images/issseeker_screen.png" alt="The ISS ground track on the map" width="250" height="544">
 <img src="/images/issseeker_telemetry.png" alt="Latitude, longitude, altitude and speed of the ISS over the map" width="250" height="544">
+</div>
 
 ### The map
 The map draws the ground track of the Space Station, the stretch it has just flown over and the one it is heading to. The info button shows its latitude, longitude, altitude and speed, with units that follow your locale.

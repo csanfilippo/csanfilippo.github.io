@@ -1,0 +1,11 @@
+.screenshots {
+  display: flex;
+  gap: 1rem;
+}
+
+.screenshots img {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 250px;
+  height: auto;
+}

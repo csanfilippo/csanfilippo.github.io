@@ -25,6 +25,7 @@ There are no tests. A clean `hugo build` with no errors or warnings is the verif
 | `content/privacy/<app>.md`, `content/terms/<app>-terms.md` | App Store legal pages, linked from each app page |
 | `content/app-ads.txt` | Served at `/app-ads.txt` for ad networks |
 | `layouts/` | Site-level overrides of the theme (shortcodes, JSON-LD partial, `robots.txt`) |
+| `assets/css/custom.css` | Site-level CSS, loaded through `customCSS` in `hugo.toml` |
 | `static/doc/aral/<version>/` | Dokka-generated API docs, committed as build output |
 | `layouts/home.llms.txt` | Template for `/llms.txt`, the site index for LLM agents, generated from product page front matter |
 | `themes/hugo-coder/` | Git submodule — never edit; override in `layouts/` instead |
@@ -55,6 +56,8 @@ Calogero writes every post and page. The content is his.
 - `{{< figure-dynamic light-src=… dark-src=… alt=… width=… >}}` — image that swaps with `prefers-color-scheme`. Used for library logos.
 
 Images live in `static/images/` and are referenced with absolute paths (`/images/…`). Hugo does not process files in `static/`, so resize images before committing them to twice their display size: 400 px for the avatar, 700 px wide for logos (`sips --resampleWidth 700 <file>`).
+
+App screenshots are 500 px wide, shown at 250 px. Put them in `<div class="screenshots">` as `<img … width="250" height="…">`: the row keeps them side by side and shrinks them on phones.
 
 ## Things that must stay in sync
 
